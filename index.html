@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Management Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Simple Farm Dashboard</p>
+        <h1>Farm Management Tool</h1>
+        <p class="hero-text">
+          Add crop records, track costs and sales, and instantly see your total
+          revenue, profit, and crop performance.
+        </p>
+      </div>
+
+      <div class="hero-note">
+        <h2>How It Works</h2>
+        <p><strong>Revenue</strong> = Yield x Selling Price</p>
+        <p><strong>Profit</strong> = Revenue - Cost</p>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <section class="top-grid">
+        <section class="card form-card">
+          <div class="section-title">
+            <h2>Add Crop Record</h2>
+            <p>Enter the crop details below.</p>
+          </div>
+
+          <form id="farm-form" class="farm-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="crop">Crop Name</label>
+                <input id="crop" name="crop" type="text" placeholder="Example: Wheat" required>
+              </div>
+
+              <div class="field">
+                <label for="cost">Total Cost</label>
+                <input id="cost" name="cost" type="number" min="0" step="0.01" placeholder="Example: 15000" required>
+              </div>
+
+              <div class="field">
+                <label for="yieldAmount">Yield</label>
+                <input id="yieldAmount" name="yieldAmount" type="number" min="0" step="0.01" placeholder="Example: 800" required>
+              </div>
+
+              <div class="field">
+                <label for="price">Selling Price per Unit</label>
+                <input id="price" name="price" type="number" min="0" step="0.01" placeholder="Example: 25" required>
+              </div>
+            </div>
+
+            <button type="submit" class="primary-btn">Add Record</button>
+          </form>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="card stat-card">
+            <p class="stat-label">Total Records</p>
+            <h3 id="total-records">0</h3>
+          </article>
+
+          <article class="card stat-card">
+            <p class="stat-label">Total Cost</p>
+            <h3 id="total-cost">Rs 0.00</h3>
+          </article>
+
+          <article class="card stat-card">
+            <p class="stat-label">Total Revenue</p>
+            <h3 id="total-revenue">Rs 0.00</h3>
+          </article>
+
+          <article class="card stat-card profit-card">
+            <p class="stat-label">Total Profit</p>
+            <h3 id="total-profit">Rs 0.00</h3>
+          </article>
+
+          <article class="card feature-card">
+            <p class="stat-label">Top Crop</p>
+            <h3 id="top-crop">No data yet</h3>
+          </article>
+        </section>
+      </section>
+
+      <section class="card chart-card">
+        <div class="section-header">
+          <div>
+            <h2>Profit Chart</h2>
+            <p class="section-subtext">Bar chart showing profit by crop.</p>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="profitChart" aria-label="Profit chart" role="img"></canvas>
+        </div>
+      </section>
+
+      <section class="card table-card">
+        <div class="section-header">
+          <div>
+            <h2>Crop Records</h2>
+            <p class="section-subtext">All entered crop data and calculated results.</p>
+          </div>
+          <button id="clear-btn" type="button" class="secondary-btn">Clear All</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Crop</th>
+                <th>Cost</th>
+                <th>Yield</th>
+                <th>Price</th>
+                <th>Revenue</th>
+                <th>Profit</th>
+              </tr>
+            </thead>
+            <tbody id="records-body">
+              <tr class="empty-row">
+                <td colspan="6">No records added yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
